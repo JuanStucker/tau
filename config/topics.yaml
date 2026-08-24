@@ -1,0 +1,55 @@
+# Topics group keywords that several projects care about, so a term only has to
+# be maintained once. Keywords are matched literally and case-insensitively in
+# the deterministic pre-filter — they decide what is worth paying an LLM to
+# assess, not what is relevant.
+
+topics:
+  - id: t-einvoicing
+    name: E-invoicing and VAT reporting mandates
+    competence_center: cc-finance
+    keywords:
+      - ViDA
+      - VAT in the Digital Age
+      - e-invoicing
+      - electronic invoicing
+      - Peppol
+      - XRechnung
+      - ZUGFeRD
+      - continuous transaction controls
+      - CTC
+      - digital reporting requirements
+
+  - id: t-s4-lifecycle
+    name: S/4HANA releases, maintenance and upgrades
+    competence_center: cc-finance
+    keywords:
+      - S/4HANA
+      - release upgrade
+      - maintenance end
+      - end of mainstream maintenance
+      - feature pack stack
+      - SPS
+      - compatibility pack
+      - Software Update Manager
+
+  - id: t-security-notes
+    name: SAP security notes and patches
+    competence_center: cc-finance
+    keywords:
+      - SAP Security Note
+      - Patch Day
+      - CVE
+      - vulnerability
+      - hot news
+      - CVSS
+
+  - id: t-sustainability
+    name: Sustainability reporting regulation
+    competence_center: cc-finance
+    keywords:
+      - CSRD
+      - ESRS
+      - EU Taxonomy
+      - sustainability reporting
+      - omnibus
+      - double materiality

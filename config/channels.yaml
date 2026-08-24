@@ -1,0 +1,19 @@
+# Delivery targets.
+#
+# `webhook_env` names the environment variable holding the Teams Workflow
+# webhook URL. The URL itself is never stored here or in the database.
+#
+# `visibility_groups` is the authorisation list: a project's update may only be
+# delivered to a channel whose groups include that project's `visibility_group`.
+# Anything else is recorded as blocked and never sent.
+#
+# `cadence` is `immediate` (one card per update), `daily`, or `weekly` (one
+# digest card per channel).
+
+channels:
+  - id: cc-finance-updates
+    name: CC Finance & Compliance — external updates
+    kind: teams_workflow
+    webhook_env: TAU_WEBHOOK_CC_FINANCE
+    cadence: weekly
+    visibility_groups: [cc-finance]

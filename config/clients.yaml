@@ -1,0 +1,114 @@
+# SAMPLE DATA — replace with real project data before the pilot.
+#
+# Client and project names in this file never leave the machine and are never
+# sent to the model. What the model sees is the pseudonymous `ref` plus the
+# technical and regulatory profile below it. Keep `ref` opaque.
+#
+# `visibility_group` decides which Teams channels a project's updates may reach.
+# A channel must list the group in its own `visibility_groups` or delivery is
+# blocked (see config/channels.yaml).
+
+clients:
+  - id: cl-alpine
+    name: Alpine Utilities AG (sample)
+    industry: Utilities
+    competence_center: cc-finance
+    visibility_group: cc-finance
+    projects:
+      - id: pr-alpine-s4
+        ref: PRJ-101
+        name: S/4HANA finance conversion
+        phase: realisation
+        go_live: "2026-10-01"
+        owner_email: consultant.a@example.invalid
+        sap_products: ["SAP S/4HANA", "S/4HANA Cloud Private Edition"]
+        sap_modules: ["FI", "CO", "Universal Journal", "New Asset Accounting"]
+        technologies: ["ABAP", "CDS Views", "SAP Fiori"]
+        regulatory_topics: ["IFRS 16"]
+        topics: [t-s4-lifecycle, t-security-notes]
+        channels: [cc-finance-updates]
+        profile_notes: >-
+          Brownfield conversion from ECC 6.0. Custom ABAP in asset accounting is
+          the main migration risk.
+
+      - id: pr-alpine-einv
+        ref: PRJ-102
+        name: E-invoicing rollout DE/AT
+        phase: design
+        go_live: "2027-01-01"
+        owner_email: consultant.b@example.invalid
+        sap_products: ["SAP Document and Reporting Compliance", "SAP S/4HANA"]
+        sap_modules: ["FI-AP", "FI-AR", "SD Billing"]
+        technologies: ["SAP Integration Suite", "Peppol"]
+        regulatory_topics: ["ViDA", "e-invoicing", "VAT", "XRechnung", "ZUGFeRD"]
+        topics: [t-einvoicing]
+        channels: [cc-finance-updates]
+
+  - id: cl-hansa
+    name: Hansa Logistik GmbH (sample)
+    industry: Transport and logistics
+    competence_center: cc-finance
+    visibility_group: cc-finance
+    projects:
+      - id: pr-hansa-btp
+        ref: PRJ-103
+        name: BTP integration platform
+        phase: run
+        owner_email: consultant.c@example.invalid
+        sap_products: ["SAP BTP", "SAP Integration Suite"]
+        sap_modules: ["FI-GL"]
+        technologies: ["CAP", "Node.js", "SAP Event Mesh", "OData"]
+        regulatory_topics: []
+        topics: [t-security-notes]
+        channels: [cc-finance-updates]
+
+      - id: pr-hansa-vat
+        ref: PRJ-104
+        name: VAT determination redesign
+        phase: realisation
+        go_live: "2026-07-01"
+        owner_email: consultant.b@example.invalid
+        sap_products: ["SAP S/4HANA"]
+        sap_modules: ["FI-AR", "SD", "Tax"]
+        technologies: ["SAP Localization Hub"]
+        regulatory_topics: ["VAT", "ViDA", "Intrastat", "e-invoicing"]
+        topics: [t-einvoicing]
+        channels: [cc-finance-updates]
+
+  - id: cl-nordsee
+    name: Nordsee Chemie SE (sample)
+    industry: Chemicals
+    competence_center: cc-finance
+    visibility_group: cc-finance
+    projects:
+      - id: pr-nordsee-csrd
+        ref: PRJ-105
+        name: CSRD sustainability reporting
+        phase: design
+        go_live: "2026-12-31"
+        owner_email: consultant.d@example.invalid
+        sap_products: ["SAP Sustainability Control Tower", "SAP S/4HANA"]
+        sap_modules: ["CO-PA", "FI-GL"]
+        technologies: ["SAP Analytics Cloud", "SAP Datasphere"]
+        regulatory_topics: ["CSRD", "ESRS", "EU Taxonomy"]
+        topics: [t-sustainability]
+        channels: [cc-finance-updates]
+
+  - id: cl-fluss
+    name: Flussbank AG (sample)
+    industry: Financial services
+    competence_center: cc-finance
+    visibility_group: cc-finance
+    projects:
+      - id: pr-fluss-upgrade
+        ref: PRJ-106
+        name: S/4HANA release upgrade 2023 to 2025
+        phase: preparation
+        go_live: "2026-04-30"
+        owner_email: consultant.a@example.invalid
+        sap_products: ["SAP S/4HANA"]
+        sap_modules: ["FI", "Bank Account Management"]
+        technologies: ["ABAP", "SAP Fiori", "SUM"]
+        regulatory_topics: ["DORA"]
+        topics: [t-s4-lifecycle, t-security-notes]
+        channels: [cc-finance-updates]

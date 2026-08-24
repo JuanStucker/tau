@@ -1,0 +1,19 @@
+# Secrets
+.env
+*.pem
+
+# Database and generated output. The database holds client and project data and
+# the outbox holds rendered Teams payloads — neither belongs in version control.
+data/*.sqlite3
+data/*.sqlite3-wal
+data/*.sqlite3-shm
+data/outbox/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# uv.lock is intentionally NOT ignored — commit it so runs are reproducible.

@@ -1,0 +1,46 @@
+# Approved sources.
+#
+# `priority` orders checks (lower first). `poll_hours` is the minimum interval
+# between checks; `tau run --force` ignores it.
+#
+# IMPORTANT: the three live feeds below are DISABLED because their URLs have not
+# been verified. Open each one in a browser, confirm it returns a valid feed,
+# then set `enabled: true`. Shipping an unverified URL would produce a source
+# that silently reports "no new items" forever, which is the one failure mode
+# this system must not have.
+
+sources:
+  - id: demo-fixture
+    name: Bundled demo items (offline)
+    kind: fixture
+    priority: 1
+    poll_hours: 0
+    enabled: true
+    config:
+      file: demo-items.json
+
+  - id: sap-news
+    name: SAP News Center
+    kind: rss
+    url: https://news.sap.com/feed/
+    priority: 2
+    poll_hours: 168
+    enabled: false
+
+  - id: sap-security-notes
+    name: SAP Security Patch Day
+    kind: rss
+    # TODO: confirm the current feed URL for SAP security note announcements.
+    url: https://example.invalid/sap-security-notes.xml
+    priority: 2
+    poll_hours: 168
+    enabled: false
+
+  - id: eu-tax-vat
+    name: European Commission — taxation and customs
+    kind: rss
+    # TODO: confirm the current feed URL for EU taxation news.
+    url: https://example.invalid/ec-taxation.xml
+    priority: 3
+    poll_hours: 168
+    enabled: false
